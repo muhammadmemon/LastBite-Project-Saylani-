@@ -1,0 +1,7 @@
+{% extends "base.html" %}{% block body %}
+<section class="hero"><h1>Rescue Food.<br>Restore Hope.</h1><p>Surplus food from kitchens and shops, matched to people who need it and carried there by volunteers.</p>
+<a class="btn btn-success btn-lg" href="{{url_for('auth.register')}}">Create an account</a> <a class="btn btn-outline-success btn-lg" href="{{url_for('auth.login')}}">Log in</a></section>
+<h2>How it works</h2><ol class="loop"><li><b>Donate.</b> A donor lists food and an admin approves it.</li><li><b>Match.</b> FairMatch serves the most urgent requests first.</li><li><b>Deliver.</b> A volunteer collects and delivers it.</li></ol>
+<h2>Features</h2><p>Rescue Radar flags food that must be collected soon. FairMatch splits quantities across requests. Volunteer suggestions weigh distance and workload.</p>
+<h2>Recorded so far</h2><p>{{stats.donations}} donations, {{stats.requests}} requests, {{stats.delivered}} completed deliveries.</p>
+<p><a class="btn btn-warning" href="{{url_for('auth.register')}}">Join the loop</a></p>{% endblock %}

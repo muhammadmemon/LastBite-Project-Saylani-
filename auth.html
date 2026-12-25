@@ -1,0 +1,7 @@
+{% extends "base.html" %}{% block body %}<form method="post" class="panel narrow"><h1>{{'Create account' if register else 'Log in'}}</h1><input type="hidden" name="csrf" value="{{csrf}}">
+{% if register %}<label>Name<input class="form-control" name="name" required></label>
+<label>Role<select class="form-select" name="role"><option value="donor">Donor</option><option value="recipient">Recipient</option><option value="volunteer">Volunteer</option></select></label>
+<label>Phone<input class="form-control" name="phone"></label><label>Area<input class="form-control" name="location" required></label>
+<label>Latitude (optional)<input class="form-control" name="latitude"></label><label>Longitude (optional)<input class="form-control" name="longitude"></label>{% endif %}
+<label>Email<input class="form-control" type="email" name="email" required></label><label>Password<input class="form-control" type="password" name="password" required></label>
+<button class="btn btn-success">{{'Create account' if register else 'Log in'}}</button></form>{% endblock %}

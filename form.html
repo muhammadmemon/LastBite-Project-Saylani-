@@ -1,0 +1,9 @@
+{% extends "base.html" %}{% block body %}{% set o=old or {} %}<form method="post" class="panel narrow"><h1>{{'Food donation' if kind=='donation' else 'Food request'}}</h1><input type="hidden" name="csrf" value="{{csrf}}">
+{% macro field(label,name,type='text',req=true) %}<label>{{label}}<input class="form-control" type="{{type}}" name="{{name}}" value="{{o[name] if name in o.keys() and o[name] is not none else ''}}" {{'required' if req}} {{'step=any' if type=='number'}}></label>{% endmacro %}
+{% if kind=='donation' %}{{field('Food name','food_name')}}{% endif %}
+<label>Category<select class="form-select" name="category">{% for c in categories %}<option {{'selected' if 'category' in o.keys() and o['category']==c}}>{{c}}</option>{% endfor %}</select></label>
+{{field('Quantity','quantity','number')}}<label>Unit<select class="form-select" name="unit">{% for u in units %}<option {{'selected' if 'unit' in o.keys() and o['unit']==u}}>{{u}}</option>{% endfor %}</select></label>
+{% if kind=='donation' %}{{field('Expiry date','expiry_date','date')}}{{field('Collection deadline','collection_deadline','datetime-local')}}
+{% else %}{{field('People to serve','people_count','number')}}<label>Urgency<select class="form-select" name="urgency"><option value="1">Low</option><option value="2">Medium</option><option value="3">High</option></select></label>{% endif %}
+{{field('Location','location')}}{{field('Latitude (optional)','latitude',req=false)}}{{field('Longitude (optional)','longitude',req=false)}}
+<button class="btn btn-success">Save</button></form>{% endblock %}
